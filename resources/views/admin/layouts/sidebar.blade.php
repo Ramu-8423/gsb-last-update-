@@ -86,6 +86,11 @@
     <i class="fas fa-folder-plus text-success"></i>
     <span>Add Program</span>
   </a>
+	
+	 <a class="nav-link" href="{{ route('change_password') }}">
+    <i class="fas fa-folder-plus text-success"></i>
+    <span>Change Password</span>
+  </a>
 </li>
 
   

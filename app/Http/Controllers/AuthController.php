@@ -119,6 +119,44 @@ $skillList = implode('; ', $skillNames);
     return redirect()->route('login')->with('success', 'You have been logged out.');
     }
 
+	
+	 public function change_password()
+    {
+        // Get the admin user data (assuming id = 1 from your screenshot)
+        $data = DB::table('users')->where('id', 1)->first();
+        
+        return view('admin.change_password', compact('data'));
+    }
 
+    /**
+     * Update the password
+     */
+    public function update_password(Request $request)
+{
+    // Validate the request
+    $request->validate([
+        'current_password' => 'required',
+        'new_password' => 'required|min:6|confirmed',
+        'new_password_confirmation' => 'required'
+    ]);
+
+    // Get the user (assuming id = 1)
+    $user = DB::table('users')->where('id', 1)->first();
+
+    // Check if current password matches (assuming plain text password from your screenshot)
+    if ($user->password !== $request->current_password) {
+        return back()->with('error', 'Current password is incorrect!');
+    }
+
+    // Update the password
+    DB::table('users')
+        ->where('id', 1)
+        ->update([
+            'password' => $request->new_password,
+            'updated_at' => now()
+        ]);
+
+    return redirect()->route('change_password')->with('success', 'Password updated successfully!');
+}
 
 }

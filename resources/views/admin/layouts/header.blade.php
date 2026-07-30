@@ -24,6 +24,9 @@
       </a>
       <div class="dropdown-menu dropdown-menu-right pullDown text-center">
         <div class="dropdown-divider"></div>
+		    <a href="{{route('change_password')}}" class="dropdown-item has-icon text-danger">
+          <i class="fas fa-sign-out-alt"></i> Change Password
+        </a>
         <a href="{{route('logout')}}" class="dropdown-item has-icon text-danger">
           <i class="fas fa-sign-out-alt"></i> Logout
         </a>

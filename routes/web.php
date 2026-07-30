@@ -19,6 +19,10 @@ Route::get('/error', function () {
 
 Route::get('/', [AuthController::class, 'index'])->name('index');
 Route::get('/login', [AuthController::class, 'login'])->name('login');
+
+Route::get('/change_password', [AuthController::class, 'change_password'])->name('change_password');
+Route::post('/update_password', [AuthController::class, 'update_password'])->name('update_password'); 
+
 Route::post('admin/login', [AuthController::class, 'login_match'])->name('admin.login.submit');
 
 
